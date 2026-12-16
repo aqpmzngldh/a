@@ -2,39 +2,208 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Trade Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1120">
+    <title>千夜科技 · 杠杆计算器</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div class="card">
+<div class="page-container">
 
-    <h1>📈 杠杆计算器</h1>
-    <p class="desc">根据能承受的最大亏损来计算杠杆倍数</p>
-    <div class="row">
-        <label><input type="radio" name="dir" value="long" checked> 做多</label>
-        <label><input type="radio" name="dir" value="short"> 做空</label>
-    </div>
+    <!-- 顶部标题 -->
+    <header class="header">
+    </header>
 
-    <label>开仓价格</label>
-    <input id="entry" type="number" placeholder="65000">
+    <main class="calculator">
 
-    <label>止损价格</label>
-    <input id="stopPrice" type="number" placeholder="64500">
+        <div class="page-title">
+            <div class="title-icon">↗</div>
+            <div>
+                <h1>杠杆计算器</h1>
+                <p>LEVERAGE & RISK CALCULATOR</p>
+            </div>
+        </div>
 
-    <label>保证金（U）</label>
-    <input id="margin" type="number" placeholder="30">
+        <p class="desc">
+            根据可承受的最大亏损，计算合理的交易杠杆
+        </p>
 
-    <label>最大亏损（U）</label>
-    <input id="loss" type="number" placeholder="3">
+        <!-- 01 交易方向 -->
+        <section class="panel">
 
-    <button onclick="calc()">开始计算</button>
-    <div id="msg"></div>
-    <div class="result">
-        <p>推荐杠杆：<span id="lev">-</span></p>
-        <p id="explain" class="tip"></p>
-    </div>
+            <div class="section-heading">
+                <span class="section-number">01</span>
+                <div>
+                    <h2>交易方向</h2>
+                    <p>选择你的交易方向</p>
+                </div>
+            </div>
+
+            <div class="direction-group">
+
+                <label class="direction-option long-option">
+                    <input
+                            type="radio"
+                            name="dir"
+                            value="long"
+                            checked
+                    >
+                    <span class="direction-content">
+                        <span class="direction-symbol">↗</span>
+                        <span class="direction-text">
+                            <strong>做多</strong>
+                            <small>LONG</small>
+                        </span>
+                    </span>
+                </label>
+
+                <label class="direction-option short-option">
+                    <input
+                            type="radio"
+                            name="dir"
+                            value="short"
+                    >
+                    <span class="direction-content">
+                        <span class="direction-symbol">↘</span>
+                        <span class="direction-text">
+                            <strong>做空</strong>
+                            <small>SHORT</small>
+                        </span>
+                    </span>
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- 02 风险参数 -->
+        <section class="panel">
+
+            <div class="section-heading">
+                <span class="section-number">02</span>
+                <div>
+                    <h2>风险参数</h2>
+                    <p>设置开仓价格与风险承受范围</p>
+                </div>
+            </div>
+
+            <div class="input-grid">
+
+                <div class="input-group">
+                    <label for="entry">开仓价格</label>
+                    <div class="input-wrapper">
+                        <input
+                                id="entry"
+                                type="number"
+                                placeholder="例如：65000"
+                                step="any"
+                        >
+                        <span class="input-unit">USDT</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="stopPrice">止损价格</label>
+                    <div class="input-wrapper">
+                        <input
+                                id="stopPrice"
+                                type="number"
+                                placeholder="例如：64500"
+                                step="any"
+                        >
+                        <span class="input-unit">USDT</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="margin">投入保证金</label>
+                    <div class="input-wrapper">
+                        <input
+                                id="margin"
+                                type="number"
+                                placeholder="例如：30"
+                                step="any"
+                        >
+                        <span class="input-unit">USDT</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="loss">最大亏损</label>
+                    <div class="input-wrapper">
+                        <input
+                                id="loss"
+                                type="number"
+                                placeholder="例如：3"
+                                step="any"
+                        >
+                        <span class="input-unit">USDT</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="risk-tip">
+                <span class="tip-icon">ⓘ</span>
+                <span>最大亏损是你计划在触及止损价格时承受的亏损金额。</span>
+            </div>
+
+        </section>
+
+
+        <!-- 计算按钮 -->
+        <button class="calculate-btn" onclick="calc()">
+            <span>开始计算</span>
+            <span class="btn-arrow">→</span>
+        </button>
+
+        <div id="msg"></div>
+
+
+        <!-- 03 计算结果 -->
+        <section class="result-panel">
+
+            <div class="section-heading">
+                <span class="section-number">03</span>
+                <div>
+                    <h2>计算结果</h2>
+                    <p>根据当前参数生成推荐杠杆</p>
+                </div>
+            </div>
+
+            <div class="result-main">
+
+                <div class="result-label">推荐使用杠杆</div>
+
+                <div class="leverage-value">
+                    <span id="lev">-</span>
+                </div>
+
+                <div class="result-divider"></div>
+
+                <p id="explain" class="tip">
+                    填写参数后，点击开始计算
+                </p>
+
+            </div>
+
+            <div class="result-footer">
+                <span class="result-dot"></span>
+                <span>计算结果仅供仓位与风险管理参考</span>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            QIANYE TECHNOLOGY
+            <span>·</span>
+            TRADING TOOLS
+        </footer>
+
+    </main>
 
 </div>
 
